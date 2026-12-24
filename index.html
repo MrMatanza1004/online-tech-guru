@@ -101,7 +101,7 @@
     .field input::placeholder,.field textarea::placeholder{color:#8396a9}
     .field-hint{font-size:.75rem;color:var(--muted)}
     .privacy-note{margin:15px 0;color:var(--muted);font-size:.76rem}
-    .form-status{margin-top:13px;padding:12px;border-radius:10px;background:rgba(214,182,111,.1);border:1px solid rgba(214,182,111,.35);color:#f2dfb4;font-size:.84rem}
+    .form-status{margin-top:13px;padding:12px;border-radius:10px;background:rgba(37,196,232,.1);border:1px solid rgba(37,196,232,.35);color:#c7effb;font-size:.84rem}
     .form-status[hidden]{display:none}
     footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
     .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
@@ -225,9 +225,8 @@
 
           <div class="form-card">
             <h3>Enviar una consulta</h3>
-            <p class="form-intro">Completa los datos necesarios y te indicaremos cómo hacer llegar tu solicitud.</p>
-            <!-- PENDIENTE: configurar action con endpoint HTTPS de formulario o proveedor (por ejemplo, backend propio). -->
-            <form id="consultaForm" action="/PENDIENTE-CONFIGURAR-ENDPOINT" method="post">
+            <p class="form-intro">Completa los datos y se abrirá WhatsApp con tu consulta lista para enviar.</p>
+            <form id="consultaForm" action="https://wa.me/526271214150" method="get" target="_blank" rel="noopener noreferrer">
               <div class="form-grid">
                 <div class="field">
                   <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
@@ -257,10 +256,10 @@
                 </div>
               </div>
               <p class="privacy-note">Usaremos los datos que proporciones únicamente para dar seguimiento a esta consulta. No se ha proporcionado un enlace a una política de privacidad.</p>
-              <button class="button button-primary" type="submit">Enviar consulta</button>
+              <button class="button button-primary" type="submit">Enviar consulta por WhatsApp</button>
               <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
             </form>
-            <noscript><p class="form-status">Para enviar el formulario se requiere JavaScript y configurar el servicio receptor de consultas.</p></noscript>
+            <noscript><p class="form-status">Usa el enlace de WhatsApp de esta página para enviar tu consulta.</p></noscript>
           </div>
         </div>
       </div>
@@ -279,14 +278,29 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // El formulario aún no envía datos: falta conectar un endpoint HTTPS real.
+    const WHATSAPP_NUMBER = '526271214150';
     const form = document.getElementById('consultaForm');
     const status = document.getElementById('formStatus');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const contacto = document.getElementById('contactoDato').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const texto =
+        'Hola, Online Tech Guru. Quiero solicitar una consulta.\n\n' +
+        '*Nombre:* ' + nombre + '\n' +
+        '*Teléfono o correo:* ' + contacto + '\n' +
+        '*Servicio:* ' + servicio + '\n' +
+        '*Mensaje:* ' + (mensaje || 'Sin mensaje adicional');
+
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(texto);
+      window.open(url, '_blank', 'noopener,noreferrer');
       status.hidden = false;
-      status.textContent = 'El formulario todavía no está conectado para recibir consultas. Para enviar tu solicitud ahora, utiliza el enlace de WhatsApp de esta página. El envío web quedará habilitado cuando se configure el servicio receptor.';
+      status.textContent = 'Se abrió WhatsApp con tu consulta lista para enviar. Si no se abrió, usa el enlace de WhatsApp de esta página.';
     });
   </script>
 </body>
