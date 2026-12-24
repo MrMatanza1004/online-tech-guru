@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Online Tech Guru: desarrollo de software, páginas web, e-commerce, automatización, inteligencia artificial y soluciones digitales empresariales en Chihuahua.">
+  <title>Online Tech Guru | Soluciones Digitales Empresariales</title>
+  <style>
+    :root{
+      --bg:#061222;--bg2:#0a1c32;--panel:#0d223b;--panel2:#102a47;
+      --cyan:#19c7f2;--blue:#087fca;--gold:#d9b66b;--white:#f5f8fc;
+      --muted:#aab8c9;--line:rgba(150,190,225,.17);--green:#21c77a;
+      --shadow:0 22px 60px rgba(0,0,0,.28);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold),transparent)}
+    header{position:sticky;top:0;z-index:20;background:rgba(5,17,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;font-size:1.42rem;line-height:1}
+    .brand-mark{width:42px;height:42px;border:2px solid var(--cyan);border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:1.35rem;box-shadow:0 0 24px rgba(25,199,242,.18)}
+    .brand span span{color:var(--cyan)}
+    .brand small{display:block;font-size:.55rem;letter-spacing:.24em;color:var(--muted);font-weight:600;margin-top:7px}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#c4d0dd;font-size:.9rem}
+    .navlinks a:hover{color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:750;border:1px solid transparent;transition:.2s;cursor:pointer}
+    .btn-primary{background:linear-gradient(120deg,#087fca,#13b9e8);color:white;box-shadow:0 10px 28px rgba(8,127,202,.25)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(8,127,202,.38)}
+    .btn-outline{border-color:rgba(25,199,242,.5);color:#dff8ff;background:rgba(25,199,242,.05)}
+    .btn-outline:hover{background:rgba(25,199,242,.12)}
+    .hero{position:relative;overflow:hidden;padding:92px 0 82px;background:radial-gradient(ellipse at 80% 35%,rgba(8,127,202,.22),transparent 42%),linear-gradient(120deg,#061222 35%,#0a1e35)}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:54px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:26px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(2.8rem,5.3vw,5.25rem);line-height:1.02;letter-spacing:-.055em;margin:22px 0}
+    h1 em{font-style:normal;color:var(--cyan)}
+    .hero p{font-size:1.12rem;color:#bdcbd9;max-width:610px;margin:0 0 30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .micro{margin-top:26px;color:#8fa2b7;font-size:.82rem;display:flex;align-items:center;gap:9px}
+    .micro b{color:#eaf3fb}
+    .visual{position:relative;min-height:410px;display:grid;place-items:center}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(25,199,242,.22),rgba(8,127,202,.05) 55%,transparent 70%);filter:blur(2px)}
+    .dashboard{position:relative;width:min(100%,500px);padding:22px;border:1px solid rgba(107,191,231,.32);border-radius:24px;background:linear-gradient(145deg,rgba(19,48,78,.96),rgba(5,18,33,.96));box-shadow:var(--shadow);transform:perspective(1000px) rotateY(-7deg) rotateX(3deg)}
+    .dash-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:18px}
+    .dash-brand{font-weight:800;font-size:.9rem}.live{font-size:.7rem;color:#7ee5b1}.live:before{content:"";display:inline-block;width:7px;height:7px;background:#39d98a;border-radius:50%;margin-right:7px}
+    .dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .dash-card{background:rgba(255,255,255,.045);border:1px solid var(--line);padding:13px;border-radius:13px}
+    .dash-card small{display:block;color:#94a9be;font-size:.68rem}.dash-card strong{display:block;font-size:1.1rem;margin-top:4px}
+    .chart{margin-top:13px;height:150px;border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;overflow:hidden;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(255,255,255,.055) 36px)}
+    .chart svg{width:100%;height:100%}
+    .float-tag{position:absolute;right:-8px;bottom:25px;background:#102a47;border:1px solid rgba(25,199,242,.4);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow);font-size:.8rem;color:#cceefa}
+    .float-tag b{display:block;color:var(--cyan);font-size:1rem}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:730px;margin:0 auto 42px}
+    .section-head h2{font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.04em;line-height:1.12;margin:13px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .services{background:#08182a}
+    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .service{padding:24px 21px;border-radius:18px;background:linear-gradient(145deg,rgba(17,43,70,.9),rgba(9,27,47,.9));border:1px solid var(--line);transition:.22s}
+    .service:hover{transform:translateY(-5px);border-color:rgba(25,199,242,.48);box-shadow:0 15px 35px rgba(0,0,0,.18)}
+    .icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;color:var(--cyan);background:rgba(25,199,242,.1);border:1px solid rgba(25,199,242,.22);font-size:1.35rem;margin-bottom:17px}
+    .service h3{font-size:1.02rem;margin:0 0 8px}.service p{color:#9fb0c2;font-size:.86rem;margin:0}
+    .approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .approach h2{font-size:clamp(2rem,3.5vw,3.1rem);letter-spacing:-.045em;line-height:1.1;margin:15px 0}
+    .approach p{color:var(--muted)}
+    .steps{display:grid;gap:14px}
+    .step{display:flex;gap:17px;padding:19px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--cyan);border:1px solid rgba(25,199,242,.45);font-weight:800}
+    .step h3{font-size:.98rem;margin:0 0 3px}.step p{font-size:.84rem;margin:0;color:#9fb0c2}
+    .why{background:linear-gradient(120deg,#0a1d32,#071426)}
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .benefit{text-align:center;padding:24px 16px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025)}
+    .benefit .icon{margin:0 auto 14px}.benefit h3{font-size:.96rem;margin:0 0 7px}.benefit p{font-size:.82rem;color:#9fb0c2;margin:0}
+    .cta{padding:0 0 82px;background:#071426}
+    .cta-panel{padding:48px;border-radius:26px;border:1px solid rgba(25,199,242,.3);background:radial-gradient(circle at 85% 20%,rgba(25,199,242,.16),transparent 35%),linear-gradient(120deg,#102b49,#091a2e);display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:var(--shadow)}
+    .cta-panel h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 10px}.cta-panel p{color:#afc0d1;margin:0}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#91a4b8;font-size:.84rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .footer-brand{font-weight:800;color:#eaf3fb}.footer-brand span{color:var(--cyan)}
+
+    .contact-form-wrap{margin-top:28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+    .contact-note{padding:25px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .contact-note h3{font-size:1.25rem;margin:0 0 10px}
+    .contact-note p{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+    .contact-note .mini-line{color:#d9e7f3;font-size:.86rem;margin:10px 0}
+    .lead-form{padding:25px;border:1px solid rgba(25,199,242,.25);border-radius:18px;background:linear-gradient(145deg,rgba(17,43,70,.92),rgba(7,22,39,.96))}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.82rem;color:#dce8f2;font-weight:700}
+    .field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:11px;border:1px solid rgba(150,190,225,.23);background:#07182a;color:#f5f8fc;font:inherit;font-size:.92rem;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(25,199,242,.1)}
+    .field textarea{min-height:112px;resize:vertical}
+    .field select option{background:#07182a}
+    .form-foot{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .form-help{font-size:.76rem;color:#91a7bb}
+    @media(max-width:760px){.contact-form-wrap{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20c875;color:#fff;font-size:1.55rem;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.25)}
+    @media(max-width:900px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr;gap:20px}.visual{min-height:340px}.dashboard{transform:none}.service-grid{grid-template-columns:repeat(2,1fr)}.approach-grid{grid-template-columns:1fr;gap:30px}.benefits{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{height:70px}.brand{font-size:1.15rem}.brand-mark{width:37px;height:37px}.nav>.btn{padding:10px 13px;font-size:.78rem}.hero{padding:65px 0 55px}h1{font-size:2.8rem}.hero p{font-size:1rem}.visual{min-height:270px}.dashboard{padding:14px}.dash-card{padding:9px}.dash-card strong{font-size:.9rem}.chart{height:115px}.float-tag{right:0;bottom:0}section{padding:62px 0}.service-grid{gap:10px}.service{padding:17px 14px}.service h3{font-size:.91rem}.service p{font-size:.79rem}.benefits{gap:10px}.benefit{padding:18px 11px}.cta{padding-bottom:60px}.cta-panel{padding:28px 22px;display:block}.cta-panel .btn{margin-top:22px;width:100%}.footer-inner{display:block}.footer-inner>*{margin:7px 0}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Online Tech Guru, inicio">
+        <div class="brand-mark">⌘</div>
+        <span>Online <span>Tech</span> Guru<small>DESARROLLO · INNOVACIÓN · RESULTADOS</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a><a href="#metodologia">Metodología</a><a href="#ventajas">Ventajas</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/526271214150?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20soluciones%20digitales." target="_blank" rel="noopener">Hablemos <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Tecnología para empresas</div>
+          <h1>Soluciones digitales <em>que impulsan</em> tu negocio.</h1>
+          <p>Diseñamos, desarrollamos e integramos tecnología a la medida de tu operación. Desde una plataforma web hasta la automatización de procesos empresariales, convertimos necesidades reales en herramientas que generan resultados.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/526271214150?text=Hola%2C%20quiero%20platicar%20sobre%20un%20proyecto." target="_blank" rel="noopener">Cuéntanos tu proyecto <span>↗</span></a>
+            <a class="btn btn-outline" href="#servicios">Conoce nuestros servicios</a>
+          </div>
+          <div class="micro"><span style="color:var(--green)">●</span> Atención directa <b>·</b> Soluciones personalizadas <b>·</b> Chihuahua, Chih.</div>
+        </div>
+        <div class="visual" aria-label="Ilustración de un panel de gestión empresarial">
+          <div class="orb"></div>
+          <div class="dashboard">
+            <div class="dash-head"><div class="dash-brand">OTG / Panel de negocio</div><div class="live">Sistema activo</div></div>
+            <div class="dash-cards">
+              <div class="dash-card"><small>Operación</small><strong>Integrada</strong></div>
+              <div class="dash-card"><small>Información</small><strong>Centralizada</strong></div>
+              <div class="dash-card"><small>Procesos</small><strong>Optimizados</strong></div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 440 130" preserveAspectRatio="none" role="img" aria-label="Gráfica ilustrativa de tendencias">
+                <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#19c7f2" stop-opacity=".32"/><stop offset="1" stop-color="#19c7f2" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 105 C35 90 45 98 72 78 S115 88 145 66 S185 77 218 51 S260 64 290 43 S340 55 370 24 S410 31 440 8 L440 130 L0 130Z" fill="url(#area)"/>
+                <path d="M0 105 C35 90 45 98 72 78 S115 88 145 66 S185 77 218 51 S260 64 290 43 S340 55 370 24 S410 31 440 8" fill="none" stroke="#19c7f2" stroke-width="3"/>
+                <path d="M0 117 C45 110 55 115 90 98 S145 108 180 90 S230 102 270 78 S330 89 365 66 S410 70 440 52" fill="none" stroke="#d9b66b" stroke-width="2" opacity=".9"/>
+              </svg>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:#8fa7bd;font-size:.7rem;margin-top:13px"><span>Datos claros para decidir</span><span>OTG · Soluciones</span></div>
+          </div>
+          <div class="float-tag"><b>Una sola visión</b> para toda tu operación</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Qué hacemos</div>
+          <h2>Tecnología diseñada alrededor de tu empresa.</h2>
+          <p>Un socio tecnológico para crear, conectar y mantener las herramientas que tu negocio necesita.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service"><div class="icon">⌘</div><h3>Desarrollo web profesional</h3><p> sitios corporativos, portales, plataformas y experiencias digitales adaptables a cualquier dispositivo.</p></article>
+          <article class="service"><div class="icon">▣</div><h3>E-commerce y marketplaces</h3><p>Tiendas en línea, catálogos, pagos e integración de procesos comerciales.</p></article>
+          <article class="service"><div class="icon">⚙</div><h3>Software a la medida</h3><p>Sistemas administrativos, CRM, ERP, inventarios, ventas y gestión operativa.</p></article>
+          <article class="service"><div class="icon">▤</div><h3>Datos y reportes inteligentes</h3><p>Diseño de bases de datos, indicadores, tableros y análisis para decidir mejor.</p></article>
+          <article class="service"><div class="icon">▯</div><h3>Aplicaciones móviles</h3><p>Aplicaciones para conectar clientes, colaboradores y operaciones.</p></article>
+          <article class="service"><div class="icon">⇄</div><h3>Integraciones y APIs</h3><p>Conectamos plataformas, servicios externos, sistemas de pago y herramientas existentes.</p></article>
+          <article class="service"><div class="icon">✳</div><h3>Automatización e inteligencia artificial</h3><p>Flujos de trabajo, asistentes y automatizaciones para reducir tareas repetitivas.</p></article>
+          <article class="service"><div class="icon">▱</div><h3>Paneles y dashboards</h3><p>Información centralizada y visualizaciones para supervisar el desempeño del negocio.</p></article>
+          <article class="service"><div class="icon">⬡</div><h3>Ciberseguridad y respaldos</h3><p>Buenas prácticas de protección, continuidad y resguardo de información.</p></article>
+          <article class="service"><div class="icon">◉</div><h3>Soporte y mantenimiento</h3><p>Acompañamiento técnico, mantenimiento evolutivo y mejora continua.</p></article>
+          <article class="service"><div class="icon">⌁</div><h3>Infraestructura y nube</h3><p>Orientación e integración de servicios, alojamiento y entornos tecnológicos.</p></article>
+          <article class="service"><div class="icon">↗</div><h3>Consultoría tecnológica</h3><p>Diagnóstico, planeación y selección de soluciones alineadas con tus objetivos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="container approach-grid">
+        <div class="approach">
+          <div class="eyebrow">De la idea a la operación</div>
+          <h2>No se trata solo de desarrollar software. Se trata de resolver.</h2>
+          <p>Primero entendemos cómo trabaja tu empresa; después proponemos una solución viable, construimos contigo y damos continuidad para que la tecnología evolucione junto con tu negocio.</p>
+          <a class="btn btn-outline" href="https://wa.me/526271214150?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20una%20asesor%C3%ADa." target="_blank" rel="noopener">Solicitar asesoría <span>↗</span></a>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">01</div><div><h3>Escuchamos y analizamos</h3><p>Conocemos tus objetivos, procesos, retos y prioridades.</p></div></div>
+          <div class="step"><div class="num">02</div><div><h3>Diseñamos la solución</h3><p>Definimos alcance, funcionalidades, tecnología y etapas de trabajo.</p></div></div>
+          <div class="step"><div class="num">03</div><div><h3>Desarrollamos e integramos</h3><p>Construimos, probamos y ponemos en marcha la solución.</p></div></div>
+          <div class="step"><div class="num">04</div><div><h3>Acompañamos y mejoramos</h3><p>Brindamos soporte y evolución conforme cambian tus necesidades.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="ventajas">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Nuestro enfoque</div>
+          <h2>Un aliado tecnológico, no solo un proveedor.</h2>
+          <p>Trabajamos para que cada herramienta tenga un propósito claro dentro de tu operación.</p>
+        </div>
+        <div class="benefits">
+          <div class="benefit"><div class="icon">◎</div><h3>Enfoque en resultados</h3><p>Tecnología alineada con objetivos concretos de negocio.</p></div>
+          <div class="benefit"><div class="icon">◇</div><h3>Diseño a tu medida</h3><p>Soluciones pensadas para tus procesos y usuarios.</p></div>
+          <div class="benefit"><div class="icon">⬡</div><h3>Escalabilidad</h3><p>Una base tecnológica preparada para crecer.</p></div>
+          <div class="benefit"><div class="icon">✓</div><h3>Acompañamiento</h3><p>Comunicación directa y soporte durante el proyecto.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="container">
+        <div class="cta-panel">
+          <div><div class="eyebrow">Hablemos de tu proyecto</div><h2>Tu siguiente paso puede ser digital.</h2><p>Cuéntanos qué necesitas mejorar, desarrollar o automatizar. Conversemos sobre una solución para tu empresa.</p></div>
+          <a class="btn btn-primary" href="https://wa.me/526271214150?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Online%20Tech%20Guru." target="_blank" rel="noopener">Contactar por WhatsApp <span>↗</span></a>
+        </div>
+
+        <div class="contact-form-wrap">
+          <div class="contact-note">
+            <div class="eyebrow">Cuéntanos qué necesitas</div>
+            <h3>Hablemos de tu proyecto.</h3>
+            <p>Completa el formulario y se abrirá WhatsApp con tu solicitud preparada para enviarla directamente a nuestro equipo.</p>
+            <div class="mini-line">✓ Atención personalizada</div>
+            <div class="mini-line">✓ Propuestas según tus necesidades</div>
+            <div class="mini-line">✓ Comunicación directa y sencilla</div>
+          </div>
+          <form class="lead-form" id="whatsappLeadForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="leadName">Nombre *</label>
+                <input id="leadName" name="name" autocomplete="name" placeholder="Tu nombre" required>
+              </div>
+              <div class="field">
+                <label for="leadCompany">Empresa</label>
+                <input id="leadCompany" name="company" autocomplete="organization" placeholder="Nombre de tu empresa">
+              </div>
+              <div class="field">
+                <label for="leadService">Servicio de interés *</label>
+                <select id="leadService" name="service" required>
+                  <option value="">Selecciona un servicio</option>
+                  <option>Desarrollo web o página corporativa</option>
+                  <option>Tienda en línea / E-commerce</option>
+                  <option>Software a la medida / ERP / CRM</option>
+                  <option>Aplicación móvil</option>
+                  <option>Automatización e inteligencia artificial</option>
+                  <option>Base de datos / Reportes / Dashboard</option>
+                  <option>Integraciones y APIs</option>
+                  <option>Ciberseguridad / Respaldos</option>
+                  <option>Soporte y mantenimiento</option>
+                  <option>Consultoría tecnológica</option>
+                  <option>Otro proyecto</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="leadContact">Medio de contacto preferido</label>
+                <select id="leadContact" name="contact">
+                  <option>WhatsApp</option>
+                  <option>Vía Inbox</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="leadMessage">Describe brevemente tu proyecto *</label>
+                <textarea id="leadMessage" name="message" placeholder="¿Qué necesitas desarrollar, mejorar o automatizar?" required></textarea>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit">Enviar solicitud por WhatsApp <span>↗</span></button>
+              <span class="form-help">Se abrirá WhatsApp para que confirmes el envío.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">Online <span>Tech</span> Guru</div><div>Desarrollo · Innovación · Resultados</div></div>
+      <div>Chihuahua, Chihuahua, México</div>
+      <div>WhatsApp +52 627 121 4150 <span style="color:var(--cyan)">·</span> Atención vía Inbox</div>
+      <div>© <span id="year"></span> Online Tech Guru. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/526271214150?text=Hola%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">◔</a>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('whatsappLeadForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const company = document.getElementById('leadCompany').value.trim();
+      const service = document.getElementById('leadService').value;
+      const contact = document.getElementById('leadContact').value;
+      const message = document.getElementById('leadMessage').value.trim();
+
+      const lines = [
+        'Hola, Online Tech Guru. Quiero solicitar información sobre un proyecto.',
+        '',
+        'Nombre: ' + name,
+        company ? 'Empresa: ' + company : '',
+        'Servicio de interés: ' + service,
+        'Medio de contacto preferido: ' + contact,
+        '',
+        'Descripción del proyecto:',
+        message
+      ].filter(Boolean);
+
+      const whatsappUrl = 'https://wa.me/526271214150?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
