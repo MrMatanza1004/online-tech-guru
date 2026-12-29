@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081727">
-  <meta name="description" content="Online Tech Guru desarrolla soluciones digitales para empresas: sitios web, software a la medida, aplicaciones, bases de datos, automatización y soporte tecnológico en Chihuahua.">
+  <meta name="description" content="Online Tech Guru: sitios web desde $17,880 MXN, catálogos desde $15,480 y automatización desde $11,880 para PYMES. Diagnóstico exprés gratis de 15 minutos por WhatsApp y propuesta en 24 horas.">
   <title>Online Tech Guru | Soluciones digitales en Chihuahua</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico" sizes="any">
@@ -112,6 +112,17 @@
       section{padding:58px 0}.service-grid{grid-template-columns:1fr}.service{padding:19px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
       .form-card{padding:19px}.hero-art{min-height:250px}.screen{padding:15px}
     }
+    .prices{background:#081727}
+    .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .price{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(19,47,72,.78),rgba(10,29,48,.8))}
+    .price h3{font-size:.95rem;margin-bottom:8px}
+    .price .amount{color:var(--cyan);font-size:1.55rem;font-weight:800;letter-spacing:-.03em}
+    .price .amount small{font-size:.8rem;color:var(--muted);font-weight:650}
+    .price p{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+    .price-note{margin-top:22px;text-align:center;color:var(--muted);font-size:.88rem}
+    .price-actions{display:flex;justify-content:center;margin-top:18px}
+    @media(max-width:850px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.price-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -125,10 +136,11 @@
       </a>
       <nav class="navlinks" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
+        <a href="#precios">Precios</a>
         <a href="#enfoque">Cómo trabajamos</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <a class="button button-secondary" href="#contacto">Hacer una consulta</a>
+      <a class="button button-primary" href="https://wa.me/5216271214150?text=Hola%2C%20quiero%20mi%20diagn%C3%B3stico%20expr%C3%A9s%20gratis%20de%2015%20minutos%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Diagnóstico gratis</a>
     </div>
   </header>
 
@@ -139,12 +151,12 @@
         <div>
           <div class="eyebrow">Desarrollo tecnológico · Chihuahua, Chihuahua</div>
           <h1>Tecnología que se adapta a <em>tu negocio.</em></h1>
-          <p class="lead">Desarrollamos sitios web, plataformas y sistemas digitales a la medida. Integramos herramientas para organizar procesos, conectar servicios y facilitar la operación de tu empresa.</p>
+          <p class="lead">Sitios web, catálogos, automatización y sistemas a medida para PYMES. Empieza con un <strong>diagnóstico exprés gratis de 15 minutos</strong> por WhatsApp y recibe tu propuesta en 24 horas.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contacto">Cuéntanos qué necesitas</a>
-            <a class="button button-secondary" href="#servicios">Explorar servicios</a>
+            <a class="button button-primary" href="https://wa.me/5216271214150?text=Hola%2C%20quiero%20mi%20diagn%C3%B3stico%20expr%C3%A9s%20gratis%20de%2015%20minutos%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Pedir diagnóstico gratis por WhatsApp</a>
+            <a class="button button-secondary" href="#precios">Ver precios</a>
           </div>
-          <p class="hero-note">Online Tech Guru · Desarrollo, innovación y soluciones digitales empresariales.</p>
+          <p class="hero-note">Web desde $17,880 MXN · Catálogo desde $15,480 · Automatización desde $11,880 · Propuesta en 24 horas, sin compromiso.</p>
         </div>
         <div class="hero-art" aria-label="Representación gráfica de herramientas digitales empresariales">
           <div class="halo" aria-hidden="true"></div>
@@ -181,7 +193,32 @@
       </div>
     </section>
 
-    <!-- 3. UTILIDAD Y PROCESO -->
+    <!-- 3. PRECIOS: lista aprobada el 26 de diciembre de 2026 -->
+    <section class="prices" id="precios">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Precios de arranque</div>
+          <h2>Precios claros, por fases y con alcance por escrito.</h2>
+          <p>Importes en MXN antes de IVA. El precio final se cierra en una propuesta de una página según alcance, integraciones y contenidos.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price"><h3>Página web corporativa</h3><div class="amount">$17,880 <small>MXN</small></div><p>Tu negocio en línea con imagen profesional y contacto directo.</p></article>
+          <article class="price"><h3>Catálogo digital</h3><div class="amount">$15,480 <small>MXN</small></div><p>Recibe pedidos ordenados por WhatsApp, sin mensajes sueltos.</p></article>
+          <article class="price"><h3>Automatización empresarial</h3><div class="amount">$11,880 <small>MXN</small></div><p>Cotizaciones, seguimiento y tareas repetitivas en automático.</p></article>
+          <article class="price"><h3>Tienda en línea / Reservaciones</h3><div class="amount">$39,880 <small>MXN</small></div><p>Ventas y reservas directas, sin depender de llamadas.</p></article>
+          <article class="price"><h3>CRM básico</h3><div class="amount">$49,880 <small>MXN</small></div><p>Clientes, cotizaciones y seguimiento en un solo lugar.</p></article>
+          <article class="price"><h3>Sistema de inventarios</h3><div class="amount">$54,880 <small>MXN</small></div><p>Existencias y movimientos bajo control, sin hojas sueltas.</p></article>
+          <article class="price"><h3>ERP por módulos</h3><div class="amount">desde $89,880 <small>MXN</small></div><p>Crece por módulos: empieza por lo que más impacto tenga.</p></article>
+          <article class="price"><h3>Plan de cuidado</h3><div class="amount">$1,490–$2,990 <small>MXN/mes</small></div><p>Soporte y mantenimiento mensual según alcance.</p></article>
+        </div>
+        <p class="price-note">¿No sabes qué necesitas? Para eso es el diagnóstico: en 15 minutos te decimos qué conviene automatizar primero — y qué no vale la pena tocar.</p>
+        <div class="price-actions">
+          <a class="button button-primary" href="https://wa.me/5216271214150?text=Hola%2C%20quiero%20mi%20diagn%C3%B3stico%20expr%C3%A9s%20gratis%20de%2015%20minutos%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Pedir diagnóstico gratis por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UTILIDAD Y PROCESO -->
     <section id="enfoque">
       <div class="container utility-grid">
         <div class="utility-copy">
@@ -195,10 +232,10 @@
           </div>
         </div>
         <div class="process">
-          <h3>Cómo podemos comenzar</h3>
-          <div class="process-row"><span class="process-number">1</span><div><b>Comparte tu necesidad</b><small>Cuéntanos qué quieres crear, mejorar o resolver.</small></div></div>
-          <div class="process-row"><span class="process-number">2</span><div><b>Revisamos el proyecto</b><small>Identificamos requerimientos y alcance inicial.</small></div></div>
-          <div class="process-row"><span class="process-number">3</span><div><b>Conversamos sobre el siguiente paso</b><small>Te contactamos por el medio que indiques.</small></div></div>
+          <h3>Cómo empezamos</h3>
+          <div class="process-row"><span class="process-number">1</span><div><b>Diagnóstico exprés (15 minutos, gratis)</b><small>Nos cuentas qué proceso te está costando tiempo o ventas.</small></div></div>
+          <div class="process-row"><span class="process-number">2</span><div><b>Propuesta en 24 horas</b><small>Alcance, precio cerrado y tiempos, sin compromiso.</small></div></div>
+          <div class="process-row"><span class="process-number">3</span><div><b>Arranque por módulos</b><small>Construimos empezando por lo que más impacto tenga.</small></div></div>
         </div>
       </div>
     </section>
@@ -208,8 +245,8 @@
       <div class="container">
         <div class="section-intro">
           <div class="eyebrow">Contacto</div>
-          <h2>Cuéntanos qué tienes en mente.</h2>
-          <p>Envíanos una consulta sobre el servicio que te interesa. También puedes comunicarte directamente por teléfono o WhatsApp.</p>
+          <h2>¿No sabes qué necesitas? Para eso es el diagnóstico.</h2>
+          <p>Escríbenos por WhatsApp al +52 627 121 4150 y en 15 minutos te decimos qué conviene automatizar primero — y qué no vale la pena tocar. También puedes dejar tu consulta en el formulario.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-info">
@@ -217,7 +254,7 @@
             <p>Atención a consultas de desarrollo y soluciones digitales en Chihuahua, Chihuahua.</p>
             <div class="contact-methods">
               <div class="contact-method"><small>Teléfono / WhatsApp</small><a href="tel:+526271214150">+52 627 121 4150</a></div>
-              <div class="contact-method"><small>WhatsApp</small><a href="https://wa.me/526271214150" target="_blank" rel="noopener noreferrer">Abrir conversación en WhatsApp ↗</a></div>
+              <div class="contact-method"><small>WhatsApp</small><a href="https://wa.me/5216271214150?text=Hola%2C%20quiero%20mi%20diagn%C3%B3stico%20expr%C3%A9s%20gratis%20de%2015%20minutos%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Pedir diagnóstico gratis por WhatsApp ↗</a></div>
               <div class="contact-method"><small>Mensajes en redes</small><span>Vía Inbox</span></div>
               <div class="contact-method"><small>Ubicación de atención</small><span>Chihuahua, Chihuahua, México</span></div>
             </div>
@@ -226,7 +263,7 @@
           <div class="form-card">
             <h3>Enviar una consulta</h3>
             <p class="form-intro">Completa los datos y se abrirá WhatsApp con tu consulta lista para enviar.</p>
-            <form id="consultaForm" action="https://wa.me/526271214150" method="get" target="_blank" rel="noopener noreferrer">
+            <form id="consultaForm" action="https://wa.me/5216271214150" method="get" target="_blank" rel="noopener noreferrer">
               <div class="form-grid">
                 <div class="field">
                   <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
@@ -241,6 +278,7 @@
                   <label for="servicio">Servicio o motivo de consulta <span aria-hidden="true">*</span></label>
                   <select id="servicio" name="servicio" required>
                     <option value="">Selecciona una opción</option>
+                    <option>Diagnóstico exprés gratis (15 minutos)</option>
                     <option>Desarrollo web</option>
                     <option>Sistemas a la medida</option>
                     <option>Bases de datos y reportes</option>
@@ -278,7 +316,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const WHATSAPP_NUMBER = '526271214150';
+    const WHATSAPP_NUMBER = '5216271214150';
     const form = document.getElementById('consultaForm');
     const status = document.getElementById('formStatus');
     form.addEventListener('submit', function (event) {
