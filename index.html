@@ -123,6 +123,47 @@
     .price-actions{display:flex;justify-content:center;margin-top:18px}
     @media(max-width:850px){.price-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){.price-grid{grid-template-columns:1fr}}
+    .demos{background:#0a1b2d}
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .demo{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(19,47,72,.78),rgba(10,29,48,.8))}
+    .demo h3{font-size:1.05rem;margin-bottom:6px}
+    .demo .demo-tag{display:inline-block;margin-bottom:10px;padding:2px 10px;border:1px solid rgba(214,182,111,.5);border-radius:999px;color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .demo p{font-size:.87rem;color:var(--muted)}
+    .demo-note{font-size:.78rem;color:var(--muted);margin-top:12px}
+    .prod-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+    .prod-row:first-of-type{border-top:0}
+    .prod-info b{display:block;font-size:.88rem}
+    .prod-info span{font-size:.8rem;color:var(--cyan);font-weight:750}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(37,196,232,.55);background:rgba(37,196,232,.06);color:var(--text);font-weight:800;cursor:pointer}
+    .qty button:hover{background:rgba(37,196,232,.16)}
+    .qty output{min-width:24px;text-align:center;font-weight:800}
+    .demo-total{display:flex;justify-content:space-between;align-items:center;margin:14px 0;padding:13px;border-radius:12px;background:rgba(37,196,232,.08);font-weight:800}
+    .demo-total span:last-child{color:var(--cyan);font-size:1.15rem}
+    .demo .button{width:100%}
+    .demo-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+    .demo-fields .field input,.demo-fields .field select{width:100%;min-height:46px;padding:11px 12px;border:1px solid rgba(190,215,235,.25);border-radius:10px;background:#071727;color:var(--text)}
+    .demo-result{margin-top:14px;padding:14px;border-radius:12px;background:rgba(37,196,232,.1);border:1px solid rgba(37,196,232,.35);color:#c7effb;font-size:.88rem}
+    .demo-result[hidden]{display:none}
+    .demo-result b{color:var(--text)}
+    .roi-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .roi-num{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}
+    .roi-num b{display:block;color:var(--cyan);font-size:1.1rem;letter-spacing:-.02em}
+    .roi-num span{font-size:.72rem;color:var(--muted)}
+    .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .ba{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+    .ba h3{font-size:1rem;margin-bottom:10px}
+    .ba ul{margin:0;padding-left:18px;color:var(--muted);font-size:.88rem;display:grid;gap:7px}
+    .ba-after{border-color:rgba(37,196,232,.4)}
+    .ba-after h3{color:var(--cyan)}
+    .case-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .case{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(19,47,72,.78),rgba(10,29,48,.8));display:flex;flex-direction:column}
+    .case h3{font-size:.95rem;margin-bottom:6px}
+    .case p{font-size:.85rem;color:var(--muted);flex:1}
+    .case .amount{color:var(--cyan);font-weight:800;margin:8px 0 14px}
+    .case .amount small{font-size:.75rem;color:var(--muted);font-weight:650}
+    @media(max-width:850px){.demo-grid,.ba-grid{grid-template-columns:1fr}.case-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.case-grid{grid-template-columns:1fr}.demo-fields{grid-template-columns:1fr}.roi-nums{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -137,6 +178,7 @@
       <nav class="navlinks" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#precios">Precios</a>
+        <a href="#demos">Demos</a>
         <a href="#enfoque">Cómo trabajamos</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -218,7 +260,146 @@
       </div>
     </section>
 
-    <!-- 4. UTILIDAD Y PROCESO -->
+    <!-- 4. DEMOS: demostración interactiva, empresas y precios de producto ficticios -->
+    <section class="demos" id="demos">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Pruébalo tú mismo</div>
+          <h2>Así se vería en tu negocio. Tócalo, no solo lo leas.</h2>
+          <p>Demos interactivas con empresas ficticias: lo que ves aquí es el tipo de herramienta que construimos para PYMES reales.</p>
+        </div>
+        <div class="demo-grid">
+
+          <article class="demo" aria-labelledby="demoCatalogoTitulo">
+            <span class="demo-tag">Demo · Empresa ficticia</span>
+            <h3 id="demoCatalogoTitulo">Catálogo que cotiza — Distribuidora Ejemplo</h3>
+            <p>Tu cliente elige productos y cantidades, y el pedido te llega ordenado a tu WhatsApp. Sin fotos sueltas ni mensajes perdidos.</p>
+            <div id="demoProductos"></div>
+            <div class="demo-total" aria-live="polite"><span>Total del pedido</span><span id="demoTotal">$0 MXN</span></div>
+            <button class="button button-primary" id="demoEnviarPedido" type="button">Enviar pedido por WhatsApp (demo)</button>
+            <p class="demo-note">Productos y precios ficticios. Al enviar, se abre WhatsApp con el pedido armado, igual que le llegaría a la distribuidora.</p>
+          </article>
+
+          <article class="demo" aria-labelledby="demoReservaTitulo">
+            <span class="demo-tag">Demo · Empresa ficticia</span>
+            <h3 id="demoReservaTitulo">Reserva directa — Hotel Ejemplo</h3>
+            <p>Tu huésped reserva en tu propia página y recibe confirmación automática, sin comisiones de intermediarios ni llamadas a recepción.</p>
+            <div class="demo-fields">
+              <div class="field">
+                <label for="reservaFecha">Fecha de llegada</label>
+                <input id="reservaFecha" type="date">
+              </div>
+              <div class="field">
+                <label for="reservaNoches">Noches</label>
+                <select id="reservaNoches">
+                  <option value="1">1 noche</option>
+                  <option value="2" selected>2 noches</option>
+                  <option value="3">3 noches</option>
+                  <option value="5">5 noches</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reservaPersonas">Personas</label>
+                <select id="reservaPersonas">
+                  <option value="1">1 persona</option>
+                  <option value="2" selected>2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reservaHabitacion">Habitación</label>
+                <select id="reservaHabitacion">
+                  <option value="Sencilla">Sencilla</option>
+                  <option value="Doble" selected>Doble</option>
+                  <option value="Suite">Suite</option>
+                </select>
+              </div>
+            </div>
+            <button class="button button-primary" id="demoReservar" type="button">Reservar (demo)</button>
+            <div class="demo-result" id="reservaConfirmacion" role="status" aria-live="polite" hidden></div>
+            <p class="demo-note">Confirmación simulada al instante. En un sistema real, el huésped la recibe por WhatsApp o correo sin que tu equipo mueva un dedo.</p>
+          </article>
+
+          <article class="demo" aria-labelledby="demoRoiTitulo">
+            <span class="demo-tag">Calculadora</span>
+            <h3 id="demoRoiTitulo">¿Cuánto te cuestan las cotizaciones perdidas?</h3>
+            <p>Ajusta los números a tu negocio y mira lo que se escapa cada mes por no responder a tiempo.</p>
+            <div class="demo-fields">
+              <div class="field">
+                <label for="roiPerdidas">Cotizaciones perdidas al mes</label>
+                <input id="roiPerdidas" type="number" min="0" max="10000" step="1" value="20" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="roiTicket">Ticket promedio (MXN)</label>
+                <input id="roiTicket" type="number" min="0" max="10000000" step="50" value="2500" inputmode="numeric">
+              </div>
+            </div>
+            <div class="roi-nums" aria-live="polite">
+              <div class="roi-num"><b id="roiMes">$50,000</b><span>se escapa al mes</span></div>
+              <div class="roi-num"><b id="roiAnio">$600,000</b><span>se escapa al año</span></div>
+              <div class="roi-num"><b id="roiRecupera">—</b><span>para recuperar el catálogo de $15,480</span></div>
+            </div>
+            <p class="demo-note">Estimación ilustrativa con tus propios números, no una promesa de ventas. El catálogo digital arranca desde $15,480 MXN + IVA.</p>
+          </article>
+
+          <article class="demo" aria-labelledby="demoBaTitulo">
+            <span class="demo-tag">Antes / Después</span>
+            <h3 id="demoBaTitulo">La misma PYME, dos maneras de vender</h3>
+            <div class="ba-grid" style="margin-top:6px">
+              <div class="ba" style="padding:16px">
+                <h3>Antes</h3>
+                <ul>
+                  <li>Cotizaciones por foto y mensaje suelto</li>
+                  <li>Precios que cambian según quién responda</li>
+                  <li>Pedidos enterrados entre chats</li>
+                  <li>Seguimiento solo si alguien se acuerda</li>
+                </ul>
+              </div>
+              <div class="ba ba-after" style="padding:16px">
+                <h3>Después</h3>
+                <ul>
+                  <li>Catálogo con precios siempre vigentes</li>
+                  <li>Pedido ordenado directo a tu WhatsApp</li>
+                  <li>Confirmaciones automáticas</li>
+                  <li>Seguimiento programado, sin depender de memoria</li>
+                </ul>
+              </div>
+            </div>
+            <p class="demo-note">Sin cambiar tu forma de vender: solo quitando el desorden que te cuesta clientes.</p>
+          </article>
+        </div>
+
+        <div class="case-grid">
+          <article class="case">
+            <h3>Distribuidor</h3>
+            <p>Catálogo digital para recibir pedidos ordenados por producto y cantidad, directo a WhatsApp.</p>
+            <div class="amount">desde $15,480 <small>MXN + IVA</small></div>
+            <a class="button button-secondary" href="https://wa.me/5216271214150?text=Hola%2C%20tengo%20una%20distribuidora%20y%20quiero%20un%20cat%C3%A1logo%20que%20cotice.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">Quiero esto para mi distribuidora</a>
+          </article>
+          <article class="case">
+            <h3>Hotel</h3>
+            <p>Página web con reserva directa y confirmación automática, sin depender de llamadas ni intermediarios.</p>
+            <div class="amount">desde $17,880 <small>MXN + IVA</small></div>
+            <a class="button button-secondary" href="https://wa.me/5216271214150?text=Hola%2C%20tengo%20un%20hotel%20y%20quiero%20reservas%20directas%20desde%20mi%20p%C3%A1gina.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">Quiero esto para mi hotel</a>
+          </article>
+          <article class="case">
+            <h3>Restaurante</h3>
+            <p>Pedidos y reservas con confirmación automática para quitar carga en hora pico.</p>
+            <div class="amount">desde $11,880 <small>MXN + IVA</small></div>
+            <a class="button button-secondary" href="https://wa.me/5216271214150?text=Hola%2C%20tengo%20un%20restaurante%20y%20quiero%20automatizar%20pedidos%20y%20reservas.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">Quiero esto para mi restaurante</a>
+          </article>
+          <article class="case">
+            <h3>Despacho / Servicios</h3>
+            <p>Página web profesional con correo empresarial y contacto directo por WhatsApp.</p>
+            <div class="amount">desde $17,880 <small>MXN + IVA</small></div>
+            <a class="button button-secondary" href="https://wa.me/5216271214150?text=Hola%2C%20tengo%20un%20despacho%20y%20quiero%20una%20p%C3%A1gina%20web%20profesional.%20%C2%BFMe%20cuentas%20c%C3%B3mo%20empezamos%3F" target="_blank" rel="noopener noreferrer">Quiero esto para mi despacho</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UTILIDAD Y PROCESO -->
     <section id="enfoque">
       <div class="container utility-grid">
         <div class="utility-copy">
@@ -340,6 +521,113 @@
       status.hidden = false;
       status.textContent = 'Se abrió WhatsApp con tu consulta lista para enviar. Si no se abrió, usa el enlace de WhatsApp de esta página.';
     });
+
+    // ---- Demos interactivas (empresas y productos ficticios) ----
+    const money = n => '$' + n.toLocaleString('es-MX') + ' MXN';
+
+    // 1. Catálogo que cotiza
+    const PRODUCTOS = [
+      { nombre: 'Guantes de nitrilo (caja, 100 pzas)', precio: 189 },
+      { nombre: 'Detergente industrial 20 L', precio: 640 },
+      { nombre: 'Papel higiénico institucional (12 rollos)', precio: 215 },
+      { nombre: 'Desinfectante multiusos 10 L', precio: 320 },
+      { nombre: 'Bolsas negras 90×120 (25 pzas)', precio: 145 }
+    ];
+    const cantidades = PRODUCTOS.map(() => 0);
+    const contenedor = document.getElementById('demoProductos');
+    const totalEl = document.getElementById('demoTotal');
+
+    function pintarTotal() {
+      const total = PRODUCTOS.reduce((s, p, i) => s + p.precio * cantidades[i], 0);
+      totalEl.textContent = money(total);
+    }
+    PRODUCTOS.forEach((p, i) => {
+      const fila = document.createElement('div');
+      fila.className = 'prod-row';
+      fila.innerHTML =
+        '<div class="prod-info"><b></b><span>' + money(p.precio) + '</span></div>' +
+        '<div class="qty">' +
+          '<button type="button" aria-label="Quitar uno">−</button>' +
+          '<output aria-label="Cantidad">0</output>' +
+          '<button type="button" aria-label="Agregar uno">+</button>' +
+        '</div>';
+      fila.querySelector('.prod-info b').textContent = p.nombre;
+      const salida = fila.querySelector('output');
+      const [menos, mas] = fila.querySelectorAll('button');
+      menos.addEventListener('click', () => {
+        cantidades[i] = Math.max(0, cantidades[i] - 1);
+        salida.textContent = cantidades[i];
+        pintarTotal();
+      });
+      mas.addEventListener('click', () => {
+        cantidades[i] = Math.min(999, cantidades[i] + 1);
+        salida.textContent = cantidades[i];
+        pintarTotal();
+      });
+      contenedor.appendChild(fila);
+    });
+    pintarTotal();
+
+    document.getElementById('demoEnviarPedido').addEventListener('click', () => {
+      const lineas = PRODUCTOS
+        .map((p, i) => cantidades[i] > 0 ? '• ' + cantidades[i] + ' × ' + p.nombre + ' — ' + money(p.precio * cantidades[i]) : null)
+        .filter(Boolean);
+      const total = PRODUCTOS.reduce((s, p, i) => s + p.precio * cantidades[i], 0);
+      const texto = lineas.length
+        ? 'Hola, probé la demo del catálogo en tu página y así llegaría mi pedido:\n\n' +
+          lineas.join('\n') + '\n\n*Total: ' + money(total) + '*\n\nQuiero un catálogo así para mi negocio.'
+        : 'Hola, probé la demo del catálogo en tu página. Quiero un catálogo así para mi negocio.';
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer');
+    });
+
+    // 2. Reserva directa
+    const fechaEl = document.getElementById('reservaFecha');
+    const hoy = new Date();
+    const manana = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1);
+    fechaEl.min = hoy.toISOString().slice(0, 10);
+    fechaEl.value = manana.toISOString().slice(0, 10);
+    document.getElementById('demoReservar').addEventListener('click', () => {
+      const caja = document.getElementById('reservaConfirmacion');
+      const fecha = fechaEl.value
+        ? new Date(fechaEl.value + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+        : 'fecha por confirmar';
+      const noches = document.getElementById('reservaNoches').value;
+      const personas = document.getElementById('reservaPersonas').value;
+      const habitacion = document.getElementById('reservaHabitacion').value;
+      const folio = 'DEMO-' + Math.floor(1000 + Math.random() * 9000);
+      caja.innerHTML =
+        '<b>✓ Reserva confirmada (simulación)</b><br>' +
+        'Hotel Ejemplo · Habitación ' + habitacion + ' para ' + personas +
+        (personas === '1' ? ' persona' : ' personas') + '<br>' +
+        'Llegada: ' + fecha + ' · ' + noches + (noches === '1' ? ' noche' : ' noches') + '<br>' +
+        'Folio: <b>' + folio + '</b>. En un sistema real, esta confirmación le llega sola al huésped por WhatsApp.';
+      caja.hidden = false;
+    });
+
+    // 3. Calculadora de retorno
+    const roiPerdidas = document.getElementById('roiPerdidas');
+    const roiTicket = document.getElementById('roiTicket');
+    function pintarRoi() {
+      const perdidas = Math.max(0, Number(roiPerdidas.value) || 0);
+      const ticket = Math.max(0, Number(roiTicket.value) || 0);
+      const mes = perdidas * ticket;
+      document.getElementById('roiMes').textContent = money(mes).replace(' MXN', '');
+      document.getElementById('roiAnio').textContent = money(mes * 12).replace(' MXN', '');
+      const recupera = document.getElementById('roiRecupera');
+      if (mes <= 0) {
+        recupera.textContent = '—';
+      } else {
+        const meses = 15480 / mes;
+        const mesesTxt = meses.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+        recupera.textContent = meses < 1
+          ? 'menos de 1 mes'
+          : mesesTxt + (mesesTxt === '1' ? ' mes' : ' meses');
+      }
+    }
+    roiPerdidas.addEventListener('input', pintarRoi);
+    roiTicket.addEventListener('input', pintarRoi);
+    pintarRoi();
+
   </script>
 </body>
 </html>
